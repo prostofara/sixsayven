@@ -5,7 +5,7 @@
     durationMs: 40 * 60 * 1000,
     questionCount: 30,
     storageKey: 'sixsayven_v1',
-    botUrl: 'https://t.me/SixSayvenBot', // замените на адрес вашего бота
+    botUrl: 'https://t.me/SixSayvenIQBot',
   };
 
   const DATA = window.SIXSAYVEN_DATA;
