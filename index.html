@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>SixSayven — IQ тест</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+  <!-- Loading -->
+  <section id="screen-loading" class="screen center">
+    <div class="spinner" aria-label="Загрузка"></div>
+  </section>
+
+  <!-- Storage error -->
+  <section id="screen-error" class="screen center" hidden>
+    <p><b>Нет связи с Telegram</b></p>
+    <p class="muted">Не удалось проверить, проходили ли вы тест. Проверьте интернет и попробуйте снова.</p>
+    <button class="btn primary" id="btn-retry">Повторить</button>
+  </section>
+
+  <!-- Intro -->
+  <section id="screen-intro" class="screen" hidden>
+    <div class="intro">
+      <div class="brand">Six<span>Sayven</span></div>
+      <h1>Тест на интеллект</h1>
+      <ul class="facts">
+        <li><b>30</b><span>задач</span></li>
+        <li><b>40</b><span>минут</span></li>
+        <li><b>1</b><span>попытка</span></li>
+      </ul>
+      <ol class="rules">
+        <li>В каждой задаче матрица 3×3, последняя клетка пустая. Выберите фигуру, которая её дополняет.</li>
+        <li>Задачи идут от простых к сложным. Можно пропускать и возвращаться.</li>
+        <li>Таймер не останавливается, даже если закрыть приложение. По истечении 40 минут тест завершится сам.</li>
+        <li>Пропущенные задачи считаются неверными.</li>
+      </ol>
+      <p class="source" id="intro-source"></p>
+    </div>
+    <div class="bottom">
+      <button class="btn primary" id="btn-start">Начать тест</button>
+    </div>
+  </section>
+
+  <!-- Test -->
+  <section id="screen-test" class="screen" hidden>
+    <p class="sr-only" id="q-live" aria-live="polite"></p>
+    <header class="topbar">
+      <button class="chip" id="btn-grid" aria-label="Все задачи"><span id="q-index">1</span> / <span id="q-total">30</span></button>
+      <div class="timer" id="timer" aria-live="off">40:00</div>
+      <button class="chip ghost" id="btn-finish">Завершить</button>
+    </header>
+    <div class="timebar"><div id="timebar-fill"></div></div>
+
+    <main class="question">
+      <div class="stem"><img id="stem-img" alt="Матрица задачи"></div>
+      <div class="options" id="options" role="radiogroup" aria-label="Варианты ответа"></div>
+    </main>
+
+    <nav class="bottom navrow">
+      <button class="btn" id="btn-prev">Назад</button>
+      <button class="btn primary" id="btn-next">Далее</button>
+    </nav>
+
+    <!-- Question grid sheet -->
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Список задач" hidden>
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <b>Задачи</b>
+          <span class="muted" id="answered-count"></span>
+        </div>
+        <div class="grid" id="grid"></div>
+        <button class="btn" id="btn-sheet-close">Закрыть</button>
+      </div>
+    </div>
+
+    <!-- Confirm finish -->
+    <div class="sheet" id="confirm" role="dialog" aria-modal="true" aria-label="Завершение теста" hidden>
+      <div class="sheet-card">
+        <b>Завершить тест?</b>
+        <p class="muted" id="confirm-text"></p>
+        <div class="navrow">
+          <button class="btn" id="btn-confirm-no">Вернуться</button>
+          <button class="btn primary" id="btn-confirm-yes">Завершить</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="screen-result" class="screen" hidden>
+    <div class="result">
+      <div class="brand">Six<span>Sayven</span></div>
+      <p class="muted">Ваш IQ</p>
+      <div class="iq" id="res-iq">—</div>
+      <ul class="facts">
+        <li><b id="res-correct">0</b><span>из 30 верно</span></li>
+        <li><b id="res-time">0:00</b><span>затрачено</span></li>
+      </ul>
+      <p class="source" id="res-method"></p>
+    </div>
+    <div class="bottom">
+      <button class="btn primary" id="btn-share">Поделиться результатом</button>
+    </div>
+  </section>
+
+  <script src="data/items.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
